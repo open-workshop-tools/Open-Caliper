@@ -285,12 +285,12 @@ void SketchEditor::toolClick(const Pick& pick) {
     break;
   }
   case Tool::Spline: { // through every click; clicking the first point again closes it
-    const double near = m_viewer->pixelsToWorld(kSnapPixels);
+    const double snapDist = m_viewer->pixelsToWorld(kSnapPixels);
     if (k.size() >= 2 && std::hypot(k.back().u - k[k.size() - 2].u, k.back().v - k[k.size() - 2].v) < 1e-9) {
       m_picks.pop_back(); // the same point twice
       return;
     }
-    if (k.size() >= 4 && std::hypot(k.back().u - k[0].u, k.back().v - k[0].v) < near) {
+    if (k.size() >= 4 && std::hypot(k.back().u - k[0].u, k.back().v - k[0].v) < snapDist) {
       m_picks.pop_back();
       finishSpline(true);
     }

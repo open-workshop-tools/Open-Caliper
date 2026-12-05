@@ -220,10 +220,10 @@ bool filletCorner(Sketch& s, int point, double radius) {
   double len[2];
   for (int i = 0; i < 2; ++i) {
     const Entity& en = s.entities[lines[i].first];
-    const P far = at(s, en.p[1 - lines[i].second]);
-    len[i] = std::hypot(far.x - c.x, far.y - c.y);
+    const P farEnd = at(s, en.p[1 - lines[i].second]);
+    len[i] = std::hypot(farEnd.x - c.x, farEnd.y - c.y);
     if (len[i] < kEps) return false;
-    dir[i] = {(far.x - c.x) / len[i], (far.y - c.y) / len[i]};
+    dir[i] = {(farEnd.x - c.x) / len[i], (farEnd.y - c.y) / len[i]};
   }
   const double angle = std::acos(std::clamp(dir[0].x * dir[1].x + dir[0].y * dir[1].y, -1.0, 1.0));
   if (angle < 1e-6 || angle > kPi - 1e-6) return false; // straight or folded back

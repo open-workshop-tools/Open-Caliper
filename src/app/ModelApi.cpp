@@ -239,7 +239,7 @@ QJsonObject findEdges(const Document& doc, const QJsonObject& args) {
   TopExp::MapShapesAndAncestors(body, TopAbs_EDGE, TopAbs_FACE, edgeFaces);
   const QString type = args["type"].toString();
   const bool hasNear = args.contains("near");
-  const gp_XYZ near = hasNear ? xyzArg(args["near"], "near") : gp_XYZ();
+  const gp_XYZ nearPt = hasNear ? xyzArg(args["near"], "near") : gp_XYZ();
 
   std::vector<std::pair<double, QJsonObject>> found;
   for (int i = 1; i <= edges.Extent(); ++i) {
@@ -262,7 +262,7 @@ QJsonObject findEdges(const Document& doc, const QJsonObject& args) {
       for (const TopoDS_Shape& f : *fs)
         if (!adjacent.contains(faces.FindIndex(f))) adjacent.append(faces.FindIndex(f));
     o["faces"] = adjacent;
-    found.emplace_back(hasNear ? (mid.XYZ() - near).Modulus() : double(i), o);
+    found.emplace_back(hasNear ? (mid.XYZ() - nearPt).Modulus() : double(i), o);
   }
   std::stable_sort(found.begin(), found.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
   const int limit = args.contains("limit") ? std::max(1, intArg(args, "limit")) : 100;
@@ -281,7 +281,7 @@ QJsonObject findFaces(const Document& doc, const QJsonObject& args) {
   const gp_XYZ wanted = hasNormal ? xyzArg(args["normal"], "normal") : gp_XYZ();
   if (hasNormal && wanted.Modulus() < 1e-9) fail("normal: must not be [0, 0, 0]");
   const bool hasNear = args.contains("near");
-  const gp_XYZ near = hasNear ? xyzArg(args["near"], "near") : gp_XYZ();
+  const gp_XYZ nearPt = hasNear ? xyzArg(args["near"], "near") : gp_XYZ();
 
   std::vector<std::pair<double, QJsonObject>> found;
   for (int i = 1; i <= faces.Extent(); ++i) {
@@ -305,7 +305,7 @@ QJsonObject findFaces(const Document& doc, const QJsonObject& args) {
         o["radius"] = r4(s.Cylinder().Radius());
       }
     }
-    found.emplace_back(hasNear ? (props.CentreOfMass().XYZ() - near).Modulus() : double(i), o);
+    found.emplace_back(hasNear ? (props.CentreOfMass().XYZ() - nearPt).Modulus() : double(i), o);
   }
   std::stable_sort(found.begin(), found.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
   const int limit = args.contains("limit") ? std::max(1, intArg(args, "limit")) : 100;
