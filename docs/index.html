@@ -63,6 +63,7 @@
   }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn.primary:hover { background: var(--accent-strong); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary, .btn.primary:hover { color: #0b1220; } }
   .btn:hover { border-color: var(--accent); }
   .tags { margin-top: 18px; color: var(--muted); font-size: 14px; }
   .shot { margin: 40px auto 0; max-width: 1000px; }
@@ -85,7 +86,7 @@
   .compare th, .compare td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   .compare th { background: var(--code); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
   .compare td:first-child { font-weight: 600; }
-  .yes { color: #1e8e4a; font-weight: 600; }
+  .yes { color: #17793e; font-weight: 600; }
   @media (prefers-color-scheme: dark) { .yes { color: #5fd08c; } }
   .table-scroll { overflow-x: auto; }
   code { background: var(--code); padding: 2px 6px; border-radius: 5px; font-size: .92em; }
